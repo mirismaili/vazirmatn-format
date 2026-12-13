@@ -36,10 +36,7 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            dist/Vazirmatn-Format[wght].ttf
-            dist/Vazirmatn-Format[wght].woff2
-            dist/Vazirmatn-Format[wght].woff
-            dist/Vazirmatn-RD-Format[wght].ttf
-            dist/Vazirmatn-RD-Format[wght].woff2
-            dist/Vazirmatn-RD-Format[wght].woff
+            dist/*.ttf
+            dist/*.woff2
+            dist/*.woff
             dist/build-report.json

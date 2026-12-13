@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p _site/dist
           cp preview.html _site/index.html
-          cp dist/Vazirmatn-Format[wght].* _site/dist/
+          cp dist/Vazirmatn-Format*.ttf dist/Vazirmatn-Format*.woff dist/Vazirmatn-Format*.woff2 _site/dist/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
