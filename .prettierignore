@@ -1,0 +1,6 @@
+dist/
+resources/
+LICENSE
+*.ttf
+*.woff
+*.woff2

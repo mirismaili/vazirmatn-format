@@ -1,0 +1,13 @@
+{
+  "name": "vazirmatn-format",
+  "version": "33.003.1",
+  "private": true,
+  "description": "Vazirmatn variable font with built-in OpenType number, phone, card, and IBAN formatting",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پیش‌نمایش Vazirmatn Format (ss01–ss06)</title>
+    <style>
+      @font-face {
+        font-family: "Vazirmatn Format";
+        src:
+          url("./dist/Vazirmatn-Format[wght].woff2") format("woff2"),
+          url("./dist/Vazirmatn-Format[wght].woff") format("woff"),
+          url("./dist/Vazirmatn-Format[wght].ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: light dark;
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --surface: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --card: #1e293b;
+          --surface: #0b1220;
+          --border: #334155;
+          --text: #f8fafc;
+          --muted: #94a3b8;
+          --accent: #38bdf8;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px 20px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Vazirmatn Format", sans-serif;
+        line-height: 1.7;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 22px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .card-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px 18px;
+      }
+
+      h1 {
+        margin: 0 0 4px;
+        font-size: 1.55rem;
+        font-weight: 700;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      .sub {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        align-items: center;
+      }
+
+      label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        user-select: none;
+        font-size: 0.94rem;
+      }
+
+      input[type="range"] {
+        width: 170px;
+        accent-color: var(--accent);
+      }
+
+      .text-field {
+        width: 100%;
+        padding: 13px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: "Vazirmatn Format", sans-serif;
+        font-size: 1.55rem;
+        line-height: 1.65;
+        outline: none;
+      }
+
+      .text-field:focus {
+        border-color: var(--accent);
+      }
+
+      textarea.text-field {
+        min-height: 120px;
+        resize: vertical;
+        font-size: 1.35rem;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .samples {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+      }
+
+      .sample-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+
+      .sample-label {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .sample-val {
+        font-size: 1.25rem;
+        direction: ltr;
+        text-align: left;
+        word-break: break-all;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        background: var(--surface);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 0.86em;
+        color: var(--accent);
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div>
+          <h1>پیش‌نمایش زنده فونت Vazirmatn Format</h1>
+          <p class="sub">
+            تنظیمات عمومی در بالا روی تمام فیلدها اعمال می‌شوند و هر فیلد
+            کنترل‌های ویژگیِ مخصوص به خود را دارد.
+          </p>
+        </div>
+        <div class="controls">
+          <label>
+            <input type="checkbox" id="global-tnum" />
+            <span><code>tnum</code> ارقام هم‌عرض (عمومی)</span>
+          </label>
+          <label>
+            <span>وزن (<span id="wght-val">400</span>):</span>
+            <input
+              type="range"
+              id="global-wght"
+              min="100"
+              max="900"
+              step="10"
+              value="400"
+            />
+          </label>
+          <label>
+            <span
+              >فاصله گروه‌ها <code>GAPW</code> (<span id="gapw-val">550</span
+              >):</span
+            >
+            <input
+              type="range"
+              id="global-gapw"
+              min="0"
+              max="1200"
+              step="10"
+              value="550"
+            />
+          </label>
+        </div>
+        <div class="meta-row">
+          <span
+            >تغییر <code>GAPW</code> روی فاصله‌گذاری‌های <code>ss04</code>،
+            <code>ss05</code> و <code>ss06</code> اعمال می‌شود.</span
+          >
+          <code id="variation-preview"></code>
+        </div>
+      </div>
+
+      <!-- 1. Math number with thousands separator -->
+      <section class="card" data-card="number">
+        <div class="card-head">
+          <h2>۱. عدد ریاضی با جداکننده هزارگان</h2>
+          <div class="controls">
+            <label
+              ><input type="checkbox" data-feat="ss01" checked /><span
+                ><code>ss01</code> ارقام فارسی</span
+              ></label
+            >
+            <label
+              ><input type="checkbox" data-feat="ss02" checked /><span
+                ><code>ss02</code> جداکننده هزارگان</span
+              ></label
+            >
+            <label
+              ><input type="checkbox" data-feat="ss03" checked /><span
+                ><code>ss03</code> ممیز و کاما بی‌قید</span
+              ></label
+            >
+          </div>
+        </div>
+        <input class="text-field" type="text" dir="auto" value="1234567.8901" />
+        <textarea class="text-field" dir="auto">
+1234
+12345
+1234567.8901
+1,234.56</textarea>
+        <div class="meta-row">
+          <span>پشتیبانی تا ۳۹ رقم صحیح و ۲۴ رقم اعشار</span>
+          <code class="css-preview"></code>
+        </div>
+      </section>
+
+      <!-- 2. Phone number -->
+      <section class="card" data-card="phone">
+        <div class="card-head">
+          <h2>۲. شماره تلفن</h2>
+          <div class="controls">
+            <label
+              ><input type="checkbox" data-feat="ss01" checked /><span
+                ><code>ss01</code> ارقام فارسی</span
+              ></label
+            >
+            <label
+              ><input type="checkbox" data-feat="ss04" checked /><span
+                ><code>ss04</code> فرمت شماره تلفن</span
+              ></label
+            >
+          </div>
+        </div>
+        <input class="text-field" type="text" dir="auto" value="09123456789" />
+        <div class="meta-row">
+          <span
+            >شروع با <code>09</code>/<code>۰۹</code> (تا ۱۱ رقم) یا
+            <code>+98</code>/<code>+۹۸</code> (تا ۱۲ رقم بعد از +)</span
+          >
+          <code class="css-preview"></code>
+        </div>
+      </section>
+
+      <!-- 3. Card number -->
+      <section class="card" data-card="card">
+        <div class="card-head">
+          <h2>۳. شماره کارت</h2>
+          <div class="controls">
+            <label
+              ><input type="checkbox" data-feat="ss01" checked /><span
+                ><code>ss01</code> ارقام فارسی</span
+              ></label
+            >
+            <label
+              ><input type="checkbox" data-feat="ss05" checked /><span
+                ><code>ss05</code> فرمت ۱۶ رقمی</span
+              ></label
+            >
+          </div>
+        </div>
+        <input
+          class="text-field"
+          type="text"
+          dir="auto"
+          value="1234567890123456"
+        />
+        <div class="meta-row">
+          <span>شروع فاصله‌گذاری از رقم پنجم (۴-۴-۴-۴) تا حداکثر ۱۶ رقم</span>
+          <code class="css-preview"></code>
+        </div>
+      </section>
+
+      <!-- 4. IBAN -->
+      <section class="card" data-card="iban">
+        <div class="card-head">
+          <h2>۴. شماره IBAN</h2>
+          <div class="controls">
+            <label
+              ><input type="checkbox" data-feat="ss01" checked /><span
+                ><code>ss01</code> ارقام فارسی</span
+              ></label
+            >
+            <label
+              ><input type="checkbox" data-feat="ss06" checked /><span
+                ><code>ss06</code> فرمت ۲۴ رقمی IBAN</span
+              ></label
+            >
+          </div>
+        </div>
+        <input
+          class="text-field"
+          type="text"
+          dir="auto"
+          value="IR123456789012345678901234"
+        />
+        <div class="meta-row">
+          <span
+            >شروع از رقم سوم (۲-۴-۴-۴-۴-۴-۲) تا ۲۴ رقم، با یا بدون پیشوند
+            <code>IR</code></span
+          >
+          <code class="css-preview"></code>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>نمونه‌های مقایسه</h2>
+        <div class="samples">
+          <div class="sample-box">
+            <div class="sample-label">
+              عدد (<code>ss01</code> + <code>ss02</code> + <code>ss03</code>)
+            </div>
+            <div
+              class="sample-val"
+              style="
+                font-feature-settings:
+                  &quot;ss01&quot; 1,
+                  &quot;ss02&quot; 1,
+                  &quot;ss03&quot; 1;
+              "
+            >
+              1234567.8901
+            </div>
+            <div
+              class="sample-val"
+              style="
+                font-feature-settings:
+                  &quot;ss02&quot; 1,
+                  &quot;ss03&quot; 1;
+              "
+            >
+              1234567.8901
+            </div>
+          </div>
+          <div class="sample-box">
+            <div class="sample-label">
+              تلفن (<code>ss01</code> + <code>ss04</code> و <code>ss04</code>)
+            </div>
+            <div
+              class="sample-val"
+              style="
+                font-feature-settings:
+                  &quot;ss01&quot; 1,
+                  &quot;ss04&quot; 1;
+              "
+            >
+              09123456789
+            </div>
+            <div
+              class="sample-val"
+              style="font-feature-settings: &quot;ss04&quot; 1"
+            >
+              +989123456789
+            </div>
+          </div>
+          <div class="sample-box">
+            <div class="sample-label">
+              کارت (<code>ss01</code> + <code>ss05</code> و عبور از سقف)
+            </div>
+            <div
+              class="sample-val"
+              style="
+                font-feature-settings:
+                  &quot;ss01&quot; 1,
+                  &quot;ss05&quot; 1;
+              "
+            >
+              1234567890123456
+            </div>
+            <div
+              class="sample-val"
+              style="
+                font-feature-settings:
+                  &quot;ss01&quot; 1,
+                  &quot;ss05&quot; 1;
+              "
+            >
+              12345678901234567
+            </div>
+          </div>
+          <div class="sample-box">
+            <div class="sample-label">
+              IBAN (<code>ss01</code> + <code>ss06</code> با و بدون IR)
+            </div>
+            <div
+              class="sample-val"
+              style="
+                font-feature-settings:
+                  &quot;ss01&quot; 1,
+                  &quot;ss06&quot; 1;
+              "
+            >
+              IR123456789012345678901234
+            </div>
+            <div
+              class="sample-val"
+              style="
+                font-feature-settings:
+                  &quot;ss01&quot; 1,
+                  &quot;ss06&quot; 1;
+              "
+            >
+              123456789012345678901234
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const globalTnum = document.getElementById("global-tnum");
+      const globalWght = document.getElementById("global-wght");
+      const globalGapw = document.getElementById("global-gapw");
+      const wghtVal = document.getElementById("wght-val");
+      const gapwVal = document.getElementById("gapw-val");
+      const variationPreview = document.getElementById("variation-preview");
+      const cards = Array.from(document.querySelectorAll("[data-card]"));
+
+      function currentVariationString() {
+        return `"wght" ${globalWght.value}, "GAPW" ${globalGapw.value}`;
+      }
+
+      function updateCard(card) {
+        const featureParts = [];
+        for (const box of card.querySelectorAll("input[data-feat]")) {
+          featureParts.push(`"${box.dataset.feat}" ${box.checked ? 1 : 0}`);
+        }
+        featureParts.push(`"tnum" ${globalTnum.checked ? 1 : 0}`);
+        const featureString = featureParts.join(", ");
+        const variationString = currentVariationString();
+
+        for (const field of card.querySelectorAll(".text-field")) {
+          field.style.fontFeatureSettings = featureString;
+          field.style.fontWeight = globalWght.value;
+          field.style.fontVariationSettings = variationString;
+        }
+        card.querySelector(".css-preview").textContent =
+          `font-feature-settings: ${featureString};`;
+      }
+
+      function updateAll() {
+        wghtVal.textContent = globalWght.value;
+        gapwVal.textContent = globalGapw.value;
+        const variationString = currentVariationString();
+        variationPreview.textContent = `font-variation-settings: ${variationString};`;
+
+        for (const card of cards) {
+          updateCard(card);
+        }
+        for (const sample of document.querySelectorAll(".sample-val")) {
+          sample.style.fontWeight = globalWght.value;
+          sample.style.fontVariationSettings = variationString;
+        }
+      }
+
+      globalTnum.addEventListener("input", updateAll);
+      globalWght.addEventListener("input", updateAll);
+      globalGapw.addEventListener("input", updateAll);
+      for (const card of cards) {
+        for (const box of card.querySelectorAll("input[data-feat]")) {
+          box.addEventListener("input", () => updateCard(card));
+        }
+      }
+      updateAll();
+    </script>
+  </body>
+</html>
